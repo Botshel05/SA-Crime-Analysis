@@ -49,6 +49,12 @@ Crime statistics are released every year, but the raw station-level data is larg
 
 *Average contact crime (murder, attempted murder, assault and robbery) per station each year. Metro means one of the 8 metropolitan municipalities. The 378 rows with no district are left out.*
 
+4. **Property crime has fallen sharply, while violent robbery and murder have risen.** Between 2005/06 and 2025/26, reported vehicle theft fell about 65% and residential burglary about 51%. Over the same period murder rose about 25%, carjacking about 37%, and residential robbery roughly doubled (+101%). All three violent categories peaked in 2023/24 and have fallen since.
+
+![Reported crime by category, indexed to 2005 = 100](reports/category_trends.png)
+
+*National totals for each category, indexed so that 2005/06 = 100. A value of 200 means twice the 2005/06 level.*
+
 ## Dashboard
 
 ![Dashboard overview](dashboard/screenshots/overview.png)
