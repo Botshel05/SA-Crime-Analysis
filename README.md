@@ -43,7 +43,7 @@ Crime statistics are released every year, but the raw station-level data is larg
 
 1. **Metro stations record about 3 times the contact crime of non-metro stations.** In 2025/26, metro stations averaged about 990 contact crimes each versus about 340 for non-metro, a ratio of 2.9.
 2. **Contact crime per station has fallen, faster in metros.** Between 2005/06 and 2025/26 it fell about 20% at metro stations and about 15% at non-metro stations. The ratio slipped from 3.1 to 2.9, but this narrowing is recent: the gap actually widened to 3.4 in 2019/20 before closing.
-3. **2020/21 shows a sharp drop in both groups** (about 17% in metros and 11% elsewhere), consistent with COVID-19 lockdown restrictions. Contact crime rebounded by about 26 to 30% by 2023/24, and has fallen again since (about 10% in metros and 6% elsewhere).
+3. **2020/21 shows a sharp drop in both groups** (about 17% in metros and 11% elsewhere), consistent with COVID-19 lockdown restrictions. Contact crime rebounded by about 26 to 30% by 2023/24, and has fallen again since (about 10% in metros and 6% elsewhere). The recent fall is concentrated in robbery, burglary, theft and murder; assaults, rape and attempted murder (−0.1%) were roughly flat, and police-initiated categories (drug crime, DUI) rose.
 
 ![Metro vs non-metro contact crime per station](reports/metro_vs_nonmetro.png)
 
@@ -99,10 +99,15 @@ Python (pandas, matplotlib, seaborn), SQL (SQLite), Jupyter, `<Power BI / Tablea
 
 - Reported crime is not the same as actual crime. Reporting rates vary by area and crime type.
 - Station boundaries and definitions can change over time, which affects comparisons.
-- Contact crime excludes sexual offences because records before 2008 are incomplete.
+- Some crime categories can't be compared across the full period:
+  - `sexual_offences` is only comparable from 2008/09, because records before then are incomplete. Contact crime therefore excludes it.
+  - `kidnapping` has an unchanged value from 2008 to 2012, so it's excluded.
+  - Trends in `commercial_crime`, `drug_crime` and `dui` may reflect changes in recording or policing rather than real changes in crime.
+- Reported crime fell in 22 of 26 main categories between 2023/24 and 2025/26, but not evenly: assault and attempted murder were roughly flat, and categories driven by police activity (drug crime, DUI) rose. This suggests the fall is not simply a recording gap, but the data cannot show whether it reflects less crime or changes in reporting. The latest year may also be revised.
+- Several stations were renamed in 2025/26 (e.g. East London to KuGompo) and have no district in that year, so station-level comparisons across 2024/25 and 2025/26 need a name mapping.
 - Findings are per-station averages, not per-person rates, because the dataset has no population figures. Metro stations serve much larger populations, so the metro vs non-metro gap reflects workload per station, not individual risk.
 - **Next step:** build a forecasting or classification model on this data (see the ML project in this portfolio).
 
 ## Author
 
-**`<Your name>`** | Computer Science | [LinkedIn](`<your-linkedin-url>`) | `<your-email>`
+**Botshelo Malatji** | Computer Science | [LinkedIn](https://www.linkedin.com/in/botshelo-malatji-9b62912b0) | botshelomalatji100@gmail.com
