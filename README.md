@@ -1,6 +1,6 @@
 # South African Crime Analysis (SAPS 2005-2026)
 
-> Analysing a decade-plus of station-level crime records to find where, when and how crime in South Africa is changing. *(Update this line with your main finding once you have it.)*
+> Analysing a decade-plus of station-level crime records to find where, when and how crime in South Africa is changing. 
 
 ## Problem
 
