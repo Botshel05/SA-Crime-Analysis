@@ -100,6 +100,32 @@ ORDER BY contact_crime DESC
 LIMIT 10;
 
 
+-- Q3b. Do the same stations stay at the top? ------------------------------
+-- Top 10 stations by contact crime in the first and latest year, with each
+-- station's rank in the other year (NULL = no data that year, e.g. renamed).
+WITH ranked AS (
+    SELECT station, dc_mn, year_start, contact_crime,
+           RANK() OVER (PARTITION BY year_start ORDER BY contact_crime DESC) AS rnk
+    FROM crime
+    WHERE contact_crime IS NOT NULL
+),
+bounds AS (
+    SELECT MIN(year_start) AS first_year, MAX(year_start) AS last_year FROM crime
+)
+SELECT CASE WHEN t.year_start = b.first_year THEN 'first year' ELSE 'latest year' END AS top10_in,
+       t.rnk AS rank_in_that_year,
+       t.station, t.dc_mn, t.contact_crime,
+       o.rnk AS rank_in_other_year,
+       o.contact_crime AS contact_crime_other_year
+FROM ranked t
+JOIN bounds b ON t.year_start IN (b.first_year, b.last_year)
+LEFT JOIN ranked o
+       ON o.station = t.station
+      AND o.year_start = CASE WHEN t.year_start = b.first_year THEN b.last_year ELSE b.first_year END
+WHERE t.rnk <= 10
+ORDER BY t.year_start, t.rnk;
+
+
 -- Q4. National contact crime by year, with year-on-year change ----------
 WITH yearly AS (
     SELECT year_start, SUM(contact_crime) AS contact_crime

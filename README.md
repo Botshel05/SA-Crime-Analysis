@@ -55,6 +55,8 @@ Crime statistics are released every year, but the raw station-level data is larg
 
 *National totals for each category, indexed so that 2005/06 = 100. A value of 200 means twice the 2005/06 level.*
 
+5. **The hotspots have shifted.** Four stations are in the top 10 in both 2005/06 and 2025/26: JHB Central, Mitchells Plain, Tembisa and Umlazi. JHB Central was in the top 10 in all 21 years. Hillbrow (1st in 2005/06) now ranks 18th, and Pretoria Central fell from 8th to 129th (about -73%). Five of the 2025/26 top 10 are in Cape Town (Mfuleni, Nyanga, Delft, Mitchells Plain and Kraaifontein), against one in 2005/06. The busiest station now records 4,284 contact crimes, 44% fewer than the busiest in 2005/06 (7,638).
+
 ## Dashboard
 
 ![Dashboard overview](dashboard/screenshots/overview.png)
@@ -110,7 +112,8 @@ Python (pandas, matplotlib, seaborn), SQL (SQLite), Jupyter, `<Power BI / Tablea
   - `kidnapping` has an unchanged value from 2008 to 2012, so it's excluded.
   - Trends in `commercial_crime`, `drug_crime` and `dui` may reflect changes in recording or policing rather than real changes in crime.
 - Reported crime fell in 22 of 26 main categories between 2023/24 and 2025/26, but not evenly: assault and attempted murder were roughly flat, and categories driven by police activity (drug crime, DUI) rose. This suggests the fall is not simply a recording gap, but the data cannot show whether it reflects less crime or changes in reporting. The latest year may also be revised.
-- Several stations were renamed in 2025/26 (e.g. East London to KuGompo) and have no district in that year, so station-level comparisons across 2024/25 and 2025/26 need a name mapping.
+- Changes in station rankings may partly reflect new stations opening, boundary changes and population growth, not only crime moving. The dataset cannot separate these. Some stations show sudden one-year steps rather than gradual change (Booysens -46% in 2012/13; Pretoria Central -28% in 2008/09 and -32% in 2024/25) with no new station opening nearby, so a boundary or recording change cannot be ruled out. Hillbrow's decline and Mfuleni's rise are gradual.
+- Many stations were renamed: about 27 in 2023/24 (e.g. Grahamstown to Makhanda, Uitenhage to Kariega) and 4 in 2025/26 (e.g. East London to KuGompo). Renamed rows often have no district or coordinates, so station-level comparisons across these years need a name mapping. None of the renamed stations ranks in the top 20 in 2005/06 or 2025/26.
 - Findings are per-station averages, not per-person rates, because the dataset has no population figures. Metro stations serve much larger populations, so the metro vs non-metro gap reflects workload per station, not individual risk.
 - **Next step:** build a forecasting or classification model on this data (see the ML project in this portfolio).
 
