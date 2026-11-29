@@ -1,0 +1,13 @@
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Large raw data files (download separately)
+data/raw/
+
+# Cleaned data (recreate with python src/clean.py)
+data/processed/
+
+# Jupyter
+.ipynb_checkpoints/

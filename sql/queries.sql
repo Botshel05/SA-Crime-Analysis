@@ -1,0 +1,147 @@
+-- SAPS crime analysis: starter queries (SQLite)
+-- Database: data/processed/crime.db   Table: crime
+-- Run them in VS Code with the SQLite extension, or with pandas.read_sql_query.
+--
+-- NOTES
+--  * The data has no province column. Use dc_mn (district municipality)
+--    or loc_mn (local municipality) for geography.
+--  * The data has no population column, so these are counts, not rates.
+--  * year_start 2025 = financial year April 2025 to March 2026.
+
+
+-- 0. DATA QUALITY CHECKS ------------------------------------------------
+
+-- Rows per year (looks for years with unusually few stations)
+SELECT year_start, COUNT(*) AS stations
+FROM crime
+GROUP BY year_start
+ORDER BY year_start;
+
+-- Rows flagged for negative values, by year
+SELECT year_start, COUNT(*) AS rows_with_negatives
+FROM crime
+WHERE had_negative = 1
+GROUP BY year_start
+ORDER BY year_start;
+
+-- List of district municipalities (useful for Q5)
+SELECT DISTINCT dc_mn FROM crime ORDER BY dc_mn;
+
+
+-- Q1. How has contact crime changed by district municipality over time? --
+SELECT dc_mn, year_start, SUM(contact_crime) AS contact_crime
+FROM crime
+WHERE dc_mn IS NOT NULL
+GROUP BY dc_mn, year_start
+ORDER BY dc_mn, year_start;
+
+
+-- Q2. Which crime categories rose or fell the most (first vs last year)? -
+WITH yearly AS (
+    SELECT year_start,
+           SUM(murder)           AS murder,
+           SUM(assault_gbh)      AS assault_gbh,
+           SUM(burglary_res)     AS burglary_res,
+           SUM(vehicle_theft)    AS vehicle_theft,
+           SUM(aggr_robbery)     AS aggr_robbery,
+           SUM(drug_crime)       AS drug_crime,
+           SUM(dui)              AS dui
+    FROM crime
+    GROUP BY year_start
+),
+bounds AS (
+    SELECT MIN(year_start) AS first_year, MAX(year_start) AS last_year FROM yearly
+)
+SELECT 'murder' AS category, f.murder AS first_year, l.murder AS last_year,
+       ROUND(100.0 * (l.murder - f.murder) / f.murder, 1) AS pct_change
+FROM yearly f, yearly l, bounds b
+WHERE f.year_start = b.first_year AND l.year_start = b.last_year
+UNION ALL
+SELECT 'assault_gbh', f.assault_gbh, l.assault_gbh,
+       ROUND(100.0 * (l.assault_gbh - f.assault_gbh) / f.assault_gbh, 1)
+FROM yearly f, yearly l, bounds b
+WHERE f.year_start = b.first_year AND l.year_start = b.last_year
+UNION ALL
+SELECT 'burglary_res', f.burglary_res, l.burglary_res,
+       ROUND(100.0 * (l.burglary_res - f.burglary_res) / f.burglary_res, 1)
+FROM yearly f, yearly l, bounds b
+WHERE f.year_start = b.first_year AND l.year_start = b.last_year
+UNION ALL
+SELECT 'vehicle_theft', f.vehicle_theft, l.vehicle_theft,
+       ROUND(100.0 * (l.vehicle_theft - f.vehicle_theft) / f.vehicle_theft, 1)
+FROM yearly f, yearly l, bounds b
+WHERE f.year_start = b.first_year AND l.year_start = b.last_year
+UNION ALL
+SELECT 'aggr_robbery', f.aggr_robbery, l.aggr_robbery,
+       ROUND(100.0 * (l.aggr_robbery - f.aggr_robbery) / f.aggr_robbery, 1)
+FROM yearly f, yearly l, bounds b
+WHERE f.year_start = b.first_year AND l.year_start = b.last_year
+UNION ALL
+SELECT 'drug_crime', f.drug_crime, l.drug_crime,
+       ROUND(100.0 * (l.drug_crime - f.drug_crime) / f.drug_crime, 1)
+FROM yearly f, yearly l, bounds b
+WHERE f.year_start = b.first_year AND l.year_start = b.last_year
+UNION ALL
+SELECT 'dui', f.dui, l.dui,
+       ROUND(100.0 * (l.dui - f.dui) / f.dui, 1)
+FROM yearly f, yearly l, bounds b
+WHERE f.year_start = b.first_year AND l.year_start = b.last_year
+ORDER BY pct_change;
+-- Tip: drug_crime and dui depend on police activity, so changes there may
+-- reflect enforcement, not more crime. Mention this in your findings.
+
+
+-- Q3. Top 10 stations by contact crime in the latest year ---------------
+SELECT station, loc_mn, dc_mn, contact_crime
+FROM crime
+WHERE year_start = (SELECT MAX(year_start) FROM crime)
+  AND contact_crime IS NOT NULL
+ORDER BY contact_crime DESC
+LIMIT 10;
+
+
+-- Q4. National contact crime by year, with year-on-year change ----------
+WITH yearly AS (
+    SELECT year_start, SUM(contact_crime) AS contact_crime
+    FROM crime
+    GROUP BY year_start
+)
+SELECT year_start,
+       contact_crime,
+       ROUND(100.0 * (contact_crime - LAG(contact_crime) OVER (ORDER BY year_start))
+             / LAG(contact_crime) OVER (ORDER BY year_start), 1) AS yoy_pct_change
+FROM yearly
+ORDER BY year_start;
+-- Look at the 2020 and 2021 rows for lockdown effects.
+
+
+SELECT CASE WHEN dc_mn IN (
+            'city of cape town', 'city of johannesburg', 'city of tshwane',
+            'ekurhuleni', 'ethekwini', 'nelson mandela bay',
+            'buffalo city', 'mangaung')
+            THEN 'Metro' ELSE 'Non-metro' END AS area_type,
+       year_start,
+       SUM(contact_crime) AS contact_crime,
+       COUNT(DISTINCT station) AS stations
+FROM crime
+WHERE dc_mn IS NOT NULL
+GROUP BY area_type, year_start
+ORDER BY area_type, year_start;
+
+
+-- Q6. Stations that improved most over the last five years --------------
+WITH bounds AS (
+    SELECT MAX(year_start) AS last_year, MAX(year_start) - 5 AS base_year FROM crime
+)
+SELECT n.station, n.dc_mn,
+       o.contact_crime AS base_year_count,
+       n.contact_crime AS latest_count,
+       n.contact_crime - o.contact_crime AS change,
+       ROUND(100.0 * (n.contact_crime - o.contact_crime) / o.contact_crime, 1) AS pct_change
+FROM crime n
+JOIN crime o ON o.station = n.station
+JOIN bounds b ON n.year_start = b.last_year AND o.year_start = b.base_year
+WHERE o.contact_crime >= 100          -- ignore very small stations
+  AND n.contact_crime IS NOT NULL
+ORDER BY pct_change
+LIMIT 15;
