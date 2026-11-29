@@ -38,7 +38,6 @@ Crime statistics are released every year, but the raw station-level data is larg
 5. How do metro and rural areas compare?
 6. Which stations improved the most over the last five years?
 
-*(Edit this list to match what you actually analyse.)*
 
 ## Key findings
 
