@@ -37,6 +37,48 @@ CONTACT_CRIME = [
 ]
 
 
+# Stations that were renamed, mapped old name -> current name, with the first
+# financial year (start) under the new name. Matched by comparing each
+# station's crime counts in its last year under the old name with the first
+# year under the new name: every pair has near-identical totals.
+# Dingleton -> Siyathemba is a likely match, not a confirmed one (Dingleton's
+# residents were relocated to Siyathemba near Kathu).
+# Not mapped, because no new station matches their counts: kwamashu,
+# hopeville and storms water (last year 2022/23).
+STATION_RENAMES = {
+    # renamed from 2023/24
+    "berlin": ("ntabozuko", 2023),
+    "bityi": ("bhityi", 2023),
+    "cradock": ("nxuba", 2023),
+    "dingleton": ("siyathemba", 2023),
+    "elliot": ("khowa", 2023),
+    "fort beaufort": ("kwamaqoma", 2023),
+    "grahamstown": ("makhanda", 2023),
+    "jamestown": ("james calata", 2023),
+    "katkop": ("ngqayi", 2023),
+    "king william's town": ("qonce", 2023),
+    "kirkwood": ("nqweba", 2023),
+    "komga": ("qumrha", 2023),
+    "lady frere": ("cacadu", 2023),
+    "maclear": ("nqanqarhu", 2023),
+    "maluti": ("maloti", 2023),
+    "middelburg mpumalanga": ("middelburg mpumalang", 2023),
+    "mooiplaas": ("khwenxurha", 2023),
+    "mount ayliff": ("maxesibeni", 2023),
+    "mount fletcher": ("tlokoeng", 2023),
+    "mount frere": ("kwabhaca", 2023),
+    "protea glen": ("protea", 2023),
+    "queenstown": ("komani", 2023),
+    "somerset east": ("kwanojoli", 2023),
+    "uitenhage": ("kariega", 2023),
+    # renamed from 2025/26
+    "aberdeen": ("xamdeboo", 2025),
+    "barkly east": ("ekhephinit", 2025),
+    "east london": ("kugompo", 2025),
+    "graaff-reinet": ("robert sobukwe", 2025),
+}
+
+
 def clean(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
 
@@ -99,7 +141,13 @@ def main() -> None:
         df.to_sql("crime", con, if_exists="replace", index=False)
         con.execute("CREATE INDEX IF NOT EXISTS idx_year ON crime(year_start)")
         con.execute("CREATE INDEX IF NOT EXISTS idx_station ON crime(station)")
+        renames = pd.DataFrame(
+            [(old, new, year) for old, (new, year) in STATION_RENAMES.items()],
+            columns=["old_name", "new_name", "renamed_in"],
+        )
+        renames.to_sql("station_renames", con, if_exists="replace", index=False)
     print(f"\nSaved {OUT_CSV.name} and {OUT_DB.name} in {OUT_CSV.parent}")
+    print(f"Station renames table: {len(renames)} rows")
 
 
 if __name__ == "__main__":

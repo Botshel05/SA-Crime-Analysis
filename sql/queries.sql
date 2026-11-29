@@ -156,16 +156,30 @@ ORDER BY area_type, year_start;
 
 
 -- Q6. Stations that improved most over the last five years --------------
+-- Renamed stations (e.g. Grahamstown -> Makhanda in 2023/24) are matched to
+-- their current name through the station_renames table built by clean.py,
+-- so they are compared with their own earlier figures instead of dropping out.
+-- District is taken from either year, because renamed rows often lack one.
+-- Check each result for a sudden one-year step before calling it an
+-- improvement: Randfontein's fall is a split (Mohlakeng opened in 2023/24)
+-- and Zebediela's 2021/22 collapse across every category is not credible.
 WITH bounds AS (
     SELECT MAX(year_start) AS last_year, MAX(year_start) - 5 AS base_year FROM crime
+),
+keyed AS (
+    SELECT c.*, COALESCE(r.new_name, c.station) AS station_key
+    FROM crime c
+    LEFT JOIN station_renames r ON r.old_name = c.station
 )
-SELECT n.station, n.dc_mn,
+SELECT n.station_key AS station,
+       CASE WHEN o.station <> n.station THEN o.station END AS base_year_name,
+       COALESCE(n.dc_mn, o.dc_mn) AS dc_mn,
        o.contact_crime AS base_year_count,
        n.contact_crime AS latest_count,
        n.contact_crime - o.contact_crime AS change,
        ROUND(100.0 * (n.contact_crime - o.contact_crime) / o.contact_crime, 1) AS pct_change
-FROM crime n
-JOIN crime o ON o.station = n.station
+FROM keyed n
+JOIN keyed o ON o.station_key = n.station_key
 JOIN bounds b ON n.year_start = b.last_year AND o.year_start = b.base_year
 WHERE o.contact_crime >= 100          -- ignore very small stations
   AND n.contact_crime IS NOT NULL
