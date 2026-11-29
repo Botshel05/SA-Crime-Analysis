@@ -41,13 +41,13 @@ Crime statistics are released every year, but the raw station-level data is larg
 
 ## Key findings
 
-1. **Metro stations record about 3 times the contact crime of non-metro stations.** In 2025/26, metro stations averaged about 1,060 contact crimes each versus about 376 for non-metro, a ratio of 2.8.
-2. **The gap has narrowed.** The ratio fell from 3.1 in 2005/06 to 2.8 in 2025/26, because metro stations fell about 16% over that period against about 7% for non-metro.
-3. **2020/21 shows a sharp drop in both groups** (about 16% in metros and 11% elsewhere), consistent with COVID-19 lockdown restrictions. Contact crime rebounded by about 24 to 29% by 2023/24, and has fallen again since.
+1. **Metro stations record about 3 times the contact crime of non-metro stations.** In 2025/26, metro stations averaged about 990 contact crimes each versus about 340 for non-metro, a ratio of 2.9.
+2. **Contact crime per station has fallen, faster in metros.** Between 2005/06 and 2025/26 it fell about 20% at metro stations and about 15% at non-metro stations. The ratio slipped from 3.1 to 2.9, but this narrowing is recent: the gap actually widened to 3.4 in 2019/20 before closing.
+3. **2020/21 shows a sharp drop in both groups** (about 17% in metros and 11% elsewhere), consistent with COVID-19 lockdown restrictions. Contact crime rebounded by about 26 to 30% by 2023/24, and has fallen again since (about 10% in metros and 6% elsewhere).
 
 ![Metro vs non-metro contact crime per station](reports/metro_vs_nonmetro.png)
 
-*Average contact crime (murder, attempted murder, sexual offences, assault and robbery) per station each year. Metro means one of the 8 metropolitan municipalities. The 378 rows with no district are left out.*
+*Average contact crime (murder, attempted murder, assault and robbery) per station each year. Metro means one of the 8 metropolitan municipalities. The 378 rows with no district are left out.*
 
 ## Dashboard
 
@@ -99,6 +99,7 @@ Python (pandas, matplotlib, seaborn), SQL (SQLite), Jupyter, `<Power BI / Tablea
 
 - Reported crime is not the same as actual crime. Reporting rates vary by area and crime type.
 - Station boundaries and definitions can change over time, which affects comparisons.
+- Contact crime excludes sexual offences because records before 2008 are incomplete.
 - Findings are per-station averages, not per-person rates, because the dataset has no population figures. Metro stations serve much larger populations, so the metro vs non-metro gap reflects workload per station, not individual risk.
 - **Next step:** build a forecasting or classification model on this data (see the ML project in this portfolio).
 

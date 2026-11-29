@@ -23,10 +23,13 @@ ID_COLS = ["year", "station", "loc_mn", "dc_mn", "longitude", "latitude"]
 # Official SAPS "contact crime" grouping. VERIFY against the dataset codebook:
 # only top-level categories are used so sub-categories are not double counted
 # (e.g. carjacking is assumed to sit inside aggr_robbery).
+#
+# sexual_offences is deliberately left out. Records before 2008 are incomplete
+# (the Sexual Offences Act of late 2007 widened what was counted), so including
+# it understates early contact crime and creates a false jump around 2008.
 CONTACT_CRIME = [
     "murder",
     "attempted_murder",
-    "sexual_offences",
     "assault_gbh",
     "common_assault",
     "aggr_robbery",
