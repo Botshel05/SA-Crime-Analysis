@@ -61,6 +61,8 @@ Crime statistics are released every year, but the raw station-level data is larg
 
 *Contact crime (murder, attempted murder, assault and robbery) at the 10 busiest stations in 2025/26. Query Q3b in `sql/queries.sql` compares this list with 2005/06.*
 
+6. **The largest falls since 2019/20 are at big Johannesburg stations.** After excluding about 10% of stations that show a sudden one-year drop of over 30% (possible new-station splits or data breaks), the biggest falls in contact crime between 2019/20 and 2025/26 were at JHB Central (4,694 to 3,103, -34%), Hillbrow (4,030 to 2,586, -36%) and Honeydew (3,031 to 1,754, -42%). Five of the ten largest falls are in the City of Johannesburg, and nine of the ten are at metro stations. These are recorded crimes, and the data cannot show why they fell.
+
 ## Dashboard
 
 ![Dashboard overview](dashboard/screenshots/overview.png)
@@ -118,7 +120,8 @@ Python (pandas, matplotlib, seaborn), SQL (SQLite), Jupyter, `<Power BI / Tablea
 - Reported crime fell in 22 of 26 main categories between 2023/24 and 2025/26, but not evenly: assault and attempted murder were roughly flat, and categories driven by police activity (drug crime, DUI) rose. This suggests the fall is not simply a recording gap, but the data cannot show whether it reflects less crime or changes in reporting. The latest year may also be revised.
 - Changes in station rankings may partly reflect new stations opening, boundary changes and population growth, not only crime moving. The dataset cannot separate these. Some stations show sudden one-year steps rather than gradual change (Booysens -46% in 2012/13; Pretoria Central -28% in 2008/09 and -32% in 2024/25) with no new station opening nearby, so a boundary or recording change cannot be ruled out. Hillbrow's decline and Mfuleni's rise are gradual.
 - Many stations were renamed: about 27 in 2023/24 (e.g. Grahamstown to Makhanda, Uitenhage to Kariega) and 4 in 2025/26 (e.g. East London to KuGompo). Renamed rows often have no district or coordinates, so `src/clean.py` keeps a mapping of 28 old names to new names (saved as the `station_renames` table) and query Q6 uses it. Three stations (KwaMashu, Hopeville, Storms Water) disappear after 2022/23 with no matching new station and are not mapped. None of the renamed stations ranks in the top 20 in 2005/06 or 2025/26.
-- Station-level "most improved" lists (Q6) are especially affected by splits. Randfontein's 52% fall since 2020/21 comes almost entirely from Mohlakeng station opening in 2023/24 and taking over part of its area: together the two are about 11% higher than in 2020/21. Zebediela's 95% fall happens in one year (2021/22) across every category, which points to a boundary or recording change rather than less crime.
+- Station-level "most improved" lists (Q6) are especially affected by splits. Randfontein's 58% fall since 2019/20 comes almost entirely from Mohlakeng station opening in 2023/24 and taking over part of its area: together the two are only about 1% lower than in 2019/20. Zebediela's 96% fall happens in one year (2021/22) across every category, which points to a boundary or recording change rather than less crime.
+- About 10% of stations had a one-year fall of over 30% (outside 2020) and were excluded from the improvement ranking. The check is rough, because a split that removes less than 30% would pass it.
 - Findings are per-station averages, not per-person rates, because the dataset has no population figures. Metro stations serve much larger populations, so the metro vs non-metro gap reflects workload per station, not individual risk.
 - **Next step:** build a forecasting or classification model on this data (see the ML project in this portfolio).
 
