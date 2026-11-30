@@ -155,33 +155,44 @@ GROUP BY area_type, year_start
 ORDER BY area_type, year_start;
 
 
--- Q6. Stations that improved most over the last five years --------------
--- Renamed stations (e.g. Grahamstown -> Makhanda in 2023/24) are matched to
--- their current name through the station_renames table built by clean.py,
--- so they are compared with their own earlier figures instead of dropping out.
--- District is taken from either year, because renamed rows often lack one.
--- Check each result for a sudden one-year step before calling it an
--- improvement: Randfontein's fall is a split (Mohlakeng opened in 2023/24)
--- and Zebediela's 2021/22 collapse across every category is not credible.
-WITH bounds AS (
-    SELECT MAX(year_start) AS last_year, MAX(year_start) - 5 AS base_year FROM crime
-),
-keyed AS (
+-- Q6. Stations with the biggest fall in contact crime, 2019/20 to 2025/26 --
+-- * 2019/20 is the base year so the 2020/21 lockdown dip doesn't distort it.
+-- * Only stations with at least 300 contact crimes in 2019/20.
+-- * Renamed stations (e.g. Grahamstown -> Makhanda in 2023/24) are matched to
+--   their current name through the station_renames table built by clean.py.
+-- * Stations with any one-year fall of more than 30% (from at least 300, and
+--   not counting the 2020/21 lockdown year) are left out. A sudden step like
+--   that usually means a split or boundary change, not less crime: e.g.
+--   Randfontein lost part of its area to Mohlakeng in 2023/24, and Zebediela
+--   collapsed across every category in 2021/22.
+WITH keyed AS (
     SELECT c.*, COALESCE(r.new_name, c.station) AS station_key
     FROM crime c
     LEFT JOIN station_renames r ON r.old_name = c.station
+),
+steps AS (
+    SELECT station_key, year_start, contact_crime,
+           LAG(contact_crime) OVER (PARTITION BY station_key ORDER BY year_start) AS prev
+    FROM keyed
+),
+flagged AS (
+    SELECT DISTINCT station_key
+    FROM steps
+    WHERE year_start <> 2020
+      AND prev >= 300
+      AND contact_crime < 0.7 * prev
 )
 SELECT n.station_key AS station,
-       CASE WHEN o.station <> n.station THEN o.station END AS base_year_name,
        COALESCE(n.dc_mn, o.dc_mn) AS dc_mn,
-       o.contact_crime AS base_year_count,
-       n.contact_crime AS latest_count,
+       o.contact_crime AS y2019,
+       n.contact_crime AS y2025,
        n.contact_crime - o.contact_crime AS change,
        ROUND(100.0 * (n.contact_crime - o.contact_crime) / o.contact_crime, 1) AS pct_change
 FROM keyed n
 JOIN keyed o ON o.station_key = n.station_key
-JOIN bounds b ON n.year_start = b.last_year AND o.year_start = b.base_year
-WHERE o.contact_crime >= 100          -- ignore very small stations
+WHERE n.year_start = 2025 AND o.year_start = 2019
+  AND o.contact_crime >= 300
   AND n.contact_crime IS NOT NULL
-ORDER BY pct_change
-LIMIT 15;
+  AND n.station_key NOT IN (SELECT station_key FROM flagged)
+ORDER BY change
+LIMIT 10;

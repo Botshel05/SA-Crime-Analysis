@@ -55,7 +55,7 @@ Crime statistics are released every year, but the raw station-level data is larg
 
 *National totals for each category, indexed so that 2005/06 = 100. A value of 200 means twice the 2005/06 level.*
 
-5. **The hotspots have shifted.** Four stations are in the top 10 in both 2005/06 and 2025/26: JHB Central, Mitchells Plain, Tembisa and Umlazi. JHB Central was in the top 10 in all 21 years. Hillbrow (1st in 2005/06) now ranks 18th, and Pretoria Central fell from 8th to 129th (about -73%). Five of the 2025/26 top 10 are in Cape Town (Mfuleni, Nyanga, Delft, Mitchells Plain and Kraaifontein), against one in 2005/06. The busiest station now records 4,284 contact crimes, 44% fewer than the busiest in 2005/06 (7,638).
+5. **The hotspots have shifted.** Four stations are in the top 10 in both 2005/06 and 2025/26: JHB Central, Mitchells Plain, Tembisa and Umlazi. JHB Central was in the top 10 in all 21 years. Hillbrow (1st in 2005/06) now ranks 18th. Five of the 2025/26 top 10 are in Cape Town (Mfuleni, Nyanga, Delft, Mitchells Plain and Kraaifontein), against one in 2005/06. The busiest station now records 4,284 contact crimes, 44% fewer than the busiest in 2005/06 (7,638).
 
 ![Top 10 stations by contact crime, 2025/26](reports/top10_stations.png)
 
