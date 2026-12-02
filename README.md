@@ -134,4 +134,4 @@ Python (pandas, matplotlib), SQL (SQLite), Jupyter, Tableau Public, Git.
 
 ## Author
 
-**Botshelo Malatji** | Computer Science | [LinkedIn](https://www.linkedin.com/in/botshelo-malatji-9b62912b0) | botshelomalatji100@gmail.com
+**Botshelo Malatji** | Computer Science | [LinkedIn](https://www.linkedin.com/in/botshelo-malatji-9b62912b0)
