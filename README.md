@@ -16,7 +16,7 @@ Crime statistics are released every year, but the raw station-level data is larg
 - **Known issues:**
   - Coordinates were stored as text with comma decimals and had to be converted to numbers.
   - 378 rows have no municipality or coordinates.
-  - Several sexual offence columns have missing values, probably from years when those categories weren't recorded.
+  - `sexual_offences` is incomplete before 2008/09 (the Sexual Offences Act came into force in December 2007, partway through 2007/08), and several related columns have missing values.
   - One missing value in `theft_from_vehicle`.
 - **Citation:** South African Police Service. *South African Police Service Annual Crime Records 2005-2026* [dataset]. Pretoria: SAPS [producer]; Cape Town: DataFirst [distributor].
 
@@ -41,11 +41,9 @@ Crime statistics are released every year, but the raw station-level data is larg
 
 ## Key findings
 
-![Dashboard overview](dashboard/screenshots/overview.png)
-
 1. **Metro stations record about 3 times the contact crime of non-metro stations.** In 2025/26, metro stations averaged about 990 contact crimes each versus about 340 for non-metro, a ratio of 2.9.
 2. **Contact crime per station has fallen, faster in metros.** Between 2005/06 and 2025/26 it fell about 20% at metro stations and about 15% at non-metro stations. The ratio slipped from 3.1 to 2.9, but this narrowing is recent: the gap actually widened to 3.4 in 2019/20 before closing.
-3. **2020/21 shows a sharp drop in both groups** (about 17% in metros and 11% elsewhere), consistent with COVID-19 lockdown restrictions. Contact crime rebounded by about 26 to 30% by 2023/24, and has fallen again since (about 10% in metros and 6% elsewhere). The recent fall is concentrated in robbery, burglary, theft and murder; assaults, rape and attempted murder (−0.1%) were roughly flat, and police-initiated categories (drug crime, DUI) rose.
+3. **2020/21 shows a sharp drop in both groups** (about 17% in metros and 11% elsewhere), consistent with COVID-19 lockdown restrictions. Contact crime rebounded by about 26 to 30% by 2023/24, and has fallen again since (about 10% in metros and 6% elsewhere). The recent fall is concentrated in robbery, burglary, theft and murder; assaults and rape were roughly flat and attempted murder was unchanged (−0.1%), and police-initiated categories (drug crime, DUI) rose.
 
 ![Metro vs non-metro contact crime per station](reports/metro_vs_nonmetro.png)
 
@@ -65,14 +63,16 @@ Crime statistics are released every year, but the raw station-level data is larg
 
 ## Dashboard
 
+![Dashboard overview](dashboard/screenshots/overview.png)
+
 **[View the interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/botshelo.malatji/viz/SouthAfricanCrimeAnalysis200506to202526/SouthAfricanCrimeAnalysis200506to202526)**
 
-Pick a crime category to see total cases per year, metro vs non-metro averages per station, the top 10 stations for a chosen year, and a map of where cases were recorded. Figures are counts, not rates, because the source has no population data.
+Pick a crime category to see total cases per year, metro vs non-metro averages per station, the top 10 stations for a chosen year, and a map of where cases were recorded. Figures are counts, not rates, because the source has no population data. The Top 10 view hides stations flagged as possible new-station splits (see Limitations).
 
 ## Project structure
 
 ```
-sa-crime-analysis/
+SA-Crime-Analysis/
 ├── README.md
 ├── requirements.txt
 ├── data/
@@ -97,15 +97,18 @@ sa-crime-analysis/
 ## How to run
 
 ```bash
-git clone <your-repo-url>
-cd sa-crime-analysis
+git clone https://github.com/Botshel05/SA-Crime-Analysis
+cd SA-Crime-Analysis
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+# download the dataset into data/raw/ before the next two steps
+python src/clean.py              # writes data/processed/crime.db and sapacr_clean.csv
+python src/export_dashboard.py   # writes data/processed/dashboard_data.csv
 jupyter notebook
 ```
 
-Then download the dataset into `data/raw/` and run the notebooks in order.
+Then run the notebooks in order.
 
 ## Tools
 
