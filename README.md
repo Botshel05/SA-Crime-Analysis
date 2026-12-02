@@ -27,7 +27,7 @@ Crime statistics are released every year, but the raw station-level data is larg
 1. **Cleaning** (`notebooks/01_data_cleaning.ipynb`): fix data types, handle missing and implausible values, standardise station and municipality names.
 2. **Analysis** (`notebooks/02_exploratory_analysis.ipynb`, `sql/queries.sql`): answer the questions below using SQL and pandas.
 3. **Insights** (`notebooks/03_insights.ipynb`): summarise key findings with clear charts.
-4. **Dashboard** (`dashboard/`, coming soon): interactive view of trends by district, crime category and year.
+4. **Dashboard** ([Tableau Public](https://public.tableau.com/app/profile/botshelo.malatji/viz/SouthAfricanCrimeAnalysis200506to202526/SouthAfricanCrimeAnalysis200506to202526), `src/export_dashboard.py`): interactive view of trends by district, crime category and year.
 
 ## Questions explored
 
@@ -85,8 +85,9 @@ sa-crime-analysis/
 ├── sql/
 │   └── queries.sql
 ├── src/
-│   └── clean.py
-├── dashboard/          # coming soon
+│   ├── clean.py
+│   └── export_dashboard.py
+├── dashboard/          # Tableau screenshot (workbook is on Tableau Public)
 └── reports/
     └── findings.md
 ```
@@ -106,7 +107,7 @@ Then download the dataset into `data/raw/` and run the notebooks in order.
 
 ## Tools
 
-Python (pandas, matplotlib), SQL (SQLite), Jupyter, Git. Dashboard tool to be added.
+Python (pandas, matplotlib), SQL (SQLite), Jupyter, Tableau Public, Git.
 
 ## Limitations and next steps
 
