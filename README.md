@@ -88,8 +88,10 @@ sa-crime-analysis/
 │   ├── clean.py
 │   └── export_dashboard.py
 ├── dashboard/          # Tableau screenshot (workbook is on Tableau Public)
-└── reports/
-    └── findings.md
+└── reports/            # charts used in this README
+    ├── category_trends.png
+    ├── metro_vs_nonmetro.png
+    └── top10_stations.png
 ```
 
 ## How to run
