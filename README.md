@@ -31,12 +31,12 @@ Crime statistics are released every year, but the raw station-level data is larg
 
 ## Questions explored
 
-1. How has total reported crime changed by district from 2005 to 2026?
+1. How has contact crime changed by district from 2005 to 2026?
 2. Which crime categories have risen or fallen the most?
-3. Which police stations have the highest rates of contact crime?
+3. Which police stations have the highest number of contact crimes?
 4. Are there noticeable changes around specific years, such as 2020 and 2021?
-5. How do metro and rural areas compare?
-6. Which stations improved the most over the last five years?
+5. How do metro and non-metro stations compare per station?
+6. Which stations improved the most since 2019/20?
 
 
 ## Key findings
