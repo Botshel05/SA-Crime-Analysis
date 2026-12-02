@@ -41,6 +41,8 @@ Crime statistics are released every year, but the raw station-level data is larg
 
 ## Key findings
 
+![Dashboard overview](dashboard/screenshots/overview.png)
+
 1. **Metro stations record about 3 times the contact crime of non-metro stations.** In 2025/26, metro stations averaged about 990 contact crimes each versus about 340 for non-metro, a ratio of 2.9.
 2. **Contact crime per station has fallen, faster in metros.** Between 2005/06 and 2025/26 it fell about 20% at metro stations and about 15% at non-metro stations. The ratio slipped from 3.1 to 2.9, but this narrowing is recent: the gap actually widened to 3.4 in 2019/20 before closing.
 3. **2020/21 shows a sharp drop in both groups** (about 17% in metros and 11% elsewhere), consistent with COVID-19 lockdown restrictions. Contact crime rebounded by about 26 to 30% by 2023/24, and has fallen again since (about 10% in metros and 6% elsewhere). The recent fall is concentrated in robbery, burglary, theft and murder; assaults, rape and attempted murder (−0.1%) were roughly flat, and police-initiated categories (drug crime, DUI) rose.
@@ -52,8 +54,6 @@ Crime statistics are released every year, but the raw station-level data is larg
 4. **Property crime has fallen sharply, while violent robbery and murder have risen.** Between 2005/06 and 2025/26, reported vehicle theft fell about 65% and residential burglary about 51%. Over the same period murder rose about 25%, carjacking about 37%, and residential robbery roughly doubled (+101%). All three violent categories peaked in 2023/24 and have fallen since.
 5. **The hotspots have shifted.** Four stations are in the top 10 in both 2005/06 and 2025/26: JHB Central, Mitchells Plain, Tembisa and Umlazi. JHB Central was in the top 10 in all 21 years. Hillbrow (1st in 2005/06) now ranks 18th. Five of the 2025/26 top 10 are in Cape Town (Mfuleni, Nyanga, Delft, Mitchells Plain and Kraaifontein), against one in 2005/06. The busiest station now records 4,284 contact crimes, 44% fewer than the busiest in 2005/06 (7,638).
 6. **The largest falls since 2019/20 are at big Johannesburg stations.** After excluding about 10% of stations that show a sudden one-year drop of over 30% (possible new-station splits or data breaks), the biggest falls in contact crime between 2019/20 and 2025/26 were at JHB Central (4,694 to 3,103, -34%), Hillbrow (4,030 to 2,586, -36%) and Honeydew (3,031 to 1,754, -42%). Five of the ten largest falls are in the City of Johannesburg, and nine of the ten are at metro stations. These are recorded crimes, and the data cannot show why they fell.
-
-![Dashboard overview](dashboard/screenshots/overview.png)
 
 ![Category trends](reports/category_trends.png)
 
