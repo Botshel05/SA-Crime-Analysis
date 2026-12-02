@@ -27,11 +27,11 @@ Crime statistics are released every year, but the raw station-level data is larg
 1. **Cleaning** (`notebooks/01_data_cleaning.ipynb`): fix data types, handle missing and implausible values, standardise station and municipality names.
 2. **Analysis** (`notebooks/02_exploratory_analysis.ipynb`, `sql/queries.sql`): answer the questions below using SQL and pandas.
 3. **Insights** (`notebooks/03_insights.ipynb`): summarise key findings with clear charts.
-4. **Dashboard** (`dashboard/`): interactive view of trends by province, crime category and year.
+4. **Dashboard** (`dashboard/`, coming soon): interactive view of trends by district, crime category and year.
 
 ## Questions explored
 
-1. How has total reported crime changed by province from 2005 to 2026?
+1. How has total reported crime changed by district from 2005 to 2026?
 2. Which crime categories have risen or fallen the most?
 3. Which police stations have the highest rates of contact crime?
 4. Are there noticeable changes around specific years, such as 2020 and 2021?
@@ -50,24 +50,24 @@ Crime statistics are released every year, but the raw station-level data is larg
 *Average contact crime (murder, attempted murder, assault and robbery) per station each year. Metro means one of the 8 metropolitan municipalities. The 378 rows with no district are left out.*
 
 4. **Property crime has fallen sharply, while violent robbery and murder have risen.** Between 2005/06 and 2025/26, reported vehicle theft fell about 65% and residential burglary about 51%. Over the same period murder rose about 25%, carjacking about 37%, and residential robbery roughly doubled (+101%). All three violent categories peaked in 2023/24 and have fallen since.
-
-![Reported crime by category, indexed to 2005 = 100](reports/category_trends.png)
-
-*National totals for each category, indexed so that 2005/06 = 100. A value of 200 means twice the 2005/06 level.*
-
 5. **The hotspots have shifted.** Four stations are in the top 10 in both 2005/06 and 2025/26: JHB Central, Mitchells Plain, Tembisa and Umlazi. JHB Central was in the top 10 in all 21 years. Hillbrow (1st in 2005/06) now ranks 18th. Five of the 2025/26 top 10 are in Cape Town (Mfuleni, Nyanga, Delft, Mitchells Plain and Kraaifontein), against one in 2005/06. The busiest station now records 4,284 contact crimes, 44% fewer than the busiest in 2005/06 (7,638).
-
-![Top 10 stations by contact crime, 2025/26](reports/top10_stations.png)
-
-*Contact crime (murder, attempted murder, assault and robbery) at the 10 busiest stations in 2025/26. Query Q3b in `sql/queries.sql` compares this list with 2005/06.*
-
 6. **The largest falls since 2019/20 are at big Johannesburg stations.** After excluding about 10% of stations that show a sudden one-year drop of over 30% (possible new-station splits or data breaks), the biggest falls in contact crime between 2019/20 and 2025/26 were at JHB Central (4,694 to 3,103, -34%), Hillbrow (4,030 to 2,586, -36%) and Honeydew (3,031 to 1,754, -42%). Five of the ten largest falls are in the City of Johannesburg, and nine of the ten are at metro stations. These are recorded crimes, and the data cannot show why they fell.
-
-## Dashboard
 
 ![Dashboard overview](dashboard/screenshots/overview.png)
 
-Live link: `<Power BI / Tableau Public / Streamlit URL>`
+![Category trends](reports/category_trends.png)
+
+*National totals for each category, indexed so that 2005/06 = 100. A value of 200 means twice the 2005/06 level.*
+
+![Top 10 stations](reports/top10_stations.png)
+
+*Contact crime (murder, attempted murder, assault and robbery) at the 10 busiest stations in 2025/26. Query Q3b in `sql/queries.sql` compares this list with 2005/06.*
+
+## Dashboard
+
+**[View the interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/botshelo.malatji/viz/SouthAfricanCrimeAnalysis200506to202526/SouthAfricanCrimeAnalysis200506to202526)**
+
+Pick a crime category to see total cases per year, metro vs non-metro averages per station, the top 10 stations for a chosen year, and a map of where cases were recorded. Figures are counts, not rates, because the source has no population data.
 
 ## Project structure
 
@@ -86,8 +86,7 @@ sa-crime-analysis/
 │   └── queries.sql
 ├── src/
 │   └── clean.py
-├── dashboard/
-│   └── screenshots/
+├── dashboard/          # coming soon
 └── reports/
     └── findings.md
 ```
@@ -107,7 +106,7 @@ Then download the dataset into `data/raw/` and run the notebooks in order.
 
 ## Tools
 
-Python (pandas, matplotlib, seaborn), SQL (SQLite), Jupyter, `<Power BI / Tableau / Streamlit>`, Git
+Python (pandas, matplotlib), SQL (SQLite), Jupyter, Git. Dashboard tool to be added.
 
 ## Limitations and next steps
 
