@@ -28,7 +28,7 @@ ORDER BY year_start;
 SELECT DISTINCT dc_mn FROM crime ORDER BY dc_mn;
 
 
--- Q1. How has contact crime changed by district municipality over time? --
+-- Q1. How has contact crime changed by district, 2005/06 to 2025/26? -----
 SELECT dc_mn, year_start, SUM(contact_crime) AS contact_crime
 FROM crime
 WHERE dc_mn IS NOT NULL
@@ -141,6 +141,8 @@ ORDER BY year_start;
 -- Look at the 2020 and 2021 rows for lockdown effects.
 
 
+-- Q5. Metro vs non-metro contact crime per station ----------------------
+-- Divide contact_crime by stations to get the per-station average.
 SELECT CASE WHEN dc_mn IN (
             'city of cape town', 'city of johannesburg', 'city of tshwane',
             'ekurhuleni', 'ethekwini', 'nelson mandela bay',
